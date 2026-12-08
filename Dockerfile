@@ -4,8 +4,8 @@ WORKDIR /app
 
 COPY package*.json ./
 COPY prisma ./prisma
-COPY prisma.config.* ./
-RUN npm install --frozen-lockfile
+COPY prisma7.config.* ./
+RUN npm ci
 
 COPY . .
 
@@ -17,11 +17,11 @@ WORKDIR /app
 
 COPY package*.json ./
 COPY prisma ./prisma
-COPY prisma.config.* ./
-RUN npm install --omit=dev --frozen-lockfile
+COPY prisma7.config.* ./
+RUN npm ci
 
 COPY --from=builder /app/dist ./dist
 
 EXPOSE 3000
 
-CMD ["npm", "run", "start:prod"]
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/main"]
